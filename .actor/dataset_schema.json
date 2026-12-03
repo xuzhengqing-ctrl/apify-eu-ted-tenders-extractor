@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "title": "EU TED Procurement Notices",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "publicationNumber",
+          "publicationDate",
+          "formType",
+          "noticeType",
+          "buyerCountry",
+          "title",
+          "buyerName",
+          "buyerEmail",
+          "primaryValue",
+          "currency",
+          "nextDeadline",
+          "winnerNamesSummary",
+          "cpvCodesSummary",
+          "noticeUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

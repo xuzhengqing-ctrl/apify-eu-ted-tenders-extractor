@@ -1,0 +1,134 @@
+{
+  "title": "EU TED Public Procurement and Tenders Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "formType": {
+      "title": "Procurement Notice Category",
+      "type": "string",
+      "description": "Filter by TED notice family: active tender competitions, contract award results with winners, early planning notices, or all notices.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "competition", "result", "planning"],
+      "enumTitles": [
+        "All Notices (Tenders, Awards & Planning)",
+        "Open Competitions / Tenders Only",
+        "Contract Award Results & Winners Only",
+        "Early Planning Notices Only"
+      ]
+    },
+    "countries": {
+      "title": "Buyer Countries (Optional, ISO-2 or ISO-3)",
+      "type": "array",
+      "description": "Optional list of European buyer country codes using either ISO-2 (e.g., DE, FR, NL, ES, IT, PL, SE) or ISO-3 (e.g., DEU, FRA, NLD, ESP, ITA, POL, SWE). Leave empty for all EU/EEA countries.",
+      "editor": "stringList",
+      "default": []
+    },
+    "keyword": {
+      "title": "Full-Text Search Keyword (Optional)",
+      "type": "string",
+      "description": "Optional full-text keyword searched across EU procurement notices (e.g., cybersecurity, cloud, software, medical, construction, AI).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "cpvPrefixes": {
+      "title": "CPV Sector Code Prefixes (Optional)",
+      "type": "array",
+      "description": "Optional list of CPV code prefixes (e.g., 72 for IT Services, 48 for Software, 45 for Construction, 33 for Medical Equipment, 79 for Business Services).",
+      "editor": "stringList",
+      "default": []
+    },
+    "contractNature": {
+      "title": "Contract Nature",
+      "type": "string",
+      "description": "Filter by subject matter of the public contract.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "services", "supplies", "works"],
+      "enumTitles": [
+        "All Contract Natures",
+        "Services",
+        "Supplies / Goods",
+        "Works / Construction"
+      ]
+    },
+    "onlyOpenDeadlines": {
+      "title": "Only Active Future Deadlines",
+      "type": "boolean",
+      "description": "Return only competition notices whose tender or request deadline is still in the future.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "minValue": {
+      "title": "Minimum Contract Value (Optional)",
+      "type": "number",
+      "description": "Filter out notices whose reported estimated or awarded contract value is below this threshold (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "daysBack": {
+      "title": "Published Within Last N Days",
+      "type": "integer",
+      "description": "Lookback window in days based on TED publication date (1 to 365).",
+      "editor": "number",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "preferredLanguage": {
+      "title": "Preferred Display Language (ISO-3)",
+      "type": "string",
+      "description": "Three-letter EU language code preferred when flattening multilingual titles and buyer names (falls back automatically to English or original language).",
+      "editor": "select",
+      "default": "eng",
+      "enum": ["eng", "deu", "fra", "spa", "ita", "nld", "pol", "swe"],
+      "enumTitles": [
+        "English (eng)",
+        "German (deu)",
+        "French (fra)",
+        "Spanish (spa)",
+        "Italian (ita)",
+        "Dutch (nld)",
+        "Polish (pol)",
+        "Swedish (swe)"
+      ]
+    },
+    "directPublicationNumbers": {
+      "title": "Direct TED Publication Numbers (Optional)",
+      "type": "array",
+      "description": "Optional list of exact TED publication numbers (e.g., 810737-2026) to look up directly, bypassing date and keyword filters.",
+      "editor": "stringList",
+      "default": []
+    },
+    "customQuery": {
+      "title": "Advanced TED Expert Query Override (Optional)",
+      "type": "string",
+      "description": "Optional raw TED v3 expert search query (e.g., buyer-country=DEU AND classification-cpv=72* AND PD>=20261101). Overrides standard filter fields when set.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Order in which extracted EU procurement notices are ranked.",
+      "editor": "select",
+      "default": "date_desc",
+      "enum": ["date_desc", "value_desc", "deadline_asc"],
+      "enumTitles": [
+        "Newest Published First",
+        "Highest Contract Value First",
+        "Soonest Submission Deadline First"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Notices to Extract",
+      "type": "integer",
+      "description": "Maximum number of EU TED notices to export.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}
